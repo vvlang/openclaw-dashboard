@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agent Dashboard</title>
+<title>Agent 仪表盘</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%236366f1;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%238b5cf6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='45' fill='url(%23grad)'/%3E%3Ccircle cx='35' cy='40' r='8' fill='%23fff'/%3E%3Ccircle cx='65' cy='40' r='8' fill='%23fff'/%3E%3Cpath d='M 30 65 Q 50 75 70 65' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1307,65 +1307,65 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
   <div style="max-width:400px;width:90%;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:40px;box-shadow:0 8px 32px rgba(0,0,0,0.3);">
     <div style="text-align:center;margin-bottom:32px;">
       <div style="font-size:48px;margin-bottom:16px;">🔐</div>
-      <h1 style="font-size:24px;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg, var(--text-primary), var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" id="authTitle">Dashboard Login</h1>
-      <p style="color:var(--text-secondary);font-size:14px;" id="authSubtitle">Enter your credentials</p>
+      <h1 style="font-size:24px;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg, var(--text-primary), var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" id="authTitle">仪表盘登录</h1>
+      <p style="color:var(--text-secondary);font-size:14px;" id="authSubtitle">请输入用户名和密码</p>
     </div>
     
     <form id="registerForm" style="display:none;" onsubmit="return handleRegister(event)">
       <div style="margin-bottom:16px;">
-        <input type="text" id="regUsername" placeholder="Username" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="username" required>
+        <input type="text" id="regUsername" placeholder="用户名" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="username" required>
       </div>
       <div style="margin-bottom:16px;">
-        <input type="password" id="regPassword" placeholder="Password" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="new-password" required minlength="8">
+        <input type="password" id="regPassword" placeholder="密码" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="new-password" required minlength="8">
       </div>
       <div style="margin-bottom:16px;">
-        <input type="password" id="regPasswordConfirm" placeholder="Confirm Password" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="new-password" required>
+        <input type="password" id="regPasswordConfirm" placeholder="确认密码" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="new-password" required>
       </div>
       <div style="margin-bottom:20px;">
         <div style="height:6px;background:var(--bg-primary);border-radius:3px;overflow:hidden;">
           <div id="passwordStrengthBar" style="height:100%;width:0%;transition:all 0.3s;border-radius:3px;"></div>
         </div>
-        <div id="passwordStrengthText" style="font-size:11px;color:var(--text-muted);margin-top:4px;">Password must be 8+ chars with at least 1 letter and 1 number</div>
+        <div id="passwordStrengthText" style="font-size:11px;color:var(--text-muted);margin-top:4px;">密码至少 8 位，且包含至少 1 个字母和 1 个数字</div>
       </div>
       <div id="registerError" style="display:none;color:var(--red);font-size:13px;margin-bottom:16px;padding:12px;background:rgba(239,68,68,0.1);border-radius:6px;border:1px solid rgba(239,68,68,0.3);"></div>
-      <button type="submit" id="registerBtn" style="width:100%;padding:14px;background:linear-gradient(135deg, var(--accent), var(--purple));color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;">Create Account</button>
+      <button type="submit" id="registerBtn" style="width:100%;padding:14px;background:linear-gradient(135deg, var(--accent), var(--purple));color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;">创建账号</button>
     </form>
     
     <form id="loginForm" style="display:none;" onsubmit="return handleLogin(event)">
       <div style="margin-bottom:16px;" id="usernameInputContainer">
-        <input type="text" id="username" placeholder="Username" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="username" required>
+        <input type="text" id="username" placeholder="用户名" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="username" required>
       </div>
       <div style="margin-bottom:16px;" id="passwordInputContainer">
-        <input type="password" id="password" placeholder="Password" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="current-password" required>
+        <input type="password" id="password" placeholder="密码" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="current-password" required>
       </div>
       <div style="margin-bottom:16px;display:none;" id="totpInputContainer">
-        <input type="text" id="totpInput" placeholder="6-digit code" maxlength="6" pattern="[0-9]{6}" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:0.5em;" autocomplete="off" inputmode="numeric">
+        <input type="text" id="totpInput" placeholder="6 位验证码" maxlength="6" pattern="[0-9]{6}" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:0.5em;" autocomplete="off" inputmode="numeric">
       </div>
       <div style="margin-bottom:16px;display:flex;align-items:center;gap:8px;">
         <input type="checkbox" id="rememberMeCheckbox" style="width:16px;height:16px;cursor:pointer;">
-        <label for="rememberMeCheckbox" style="color:var(--text-secondary);font-size:14px;cursor:pointer;">Remember me (3 hours)</label>
+        <label for="rememberMeCheckbox" style="color:var(--text-secondary);font-size:14px;cursor:pointer;">记住我（3 小时）</label>
       </div>
       <div id="loginError" style="display:none;color:var(--red);font-size:13px;margin-bottom:16px;padding:12px;background:rgba(239,68,68,0.1);border-radius:6px;border:1px solid rgba(239,68,68,0.3);"></div>
-      <button type="submit" id="loginBtn" style="width:100%;padding:14px;background:linear-gradient(135deg, var(--accent), var(--purple));color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;">Login</button>
+      <button type="submit" id="loginBtn" style="width:100%;padding:14px;background:linear-gradient(135deg, var(--accent), var(--purple));color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;">登录</button>
       <div style="text-align:center;margin-top:16px;">
-        <a href="#" onclick="showRecoveryForm();return false;" style="color:var(--accent);font-size:13px;text-decoration:none;">Forgot password?</a>
+        <a href="#" onclick="showRecoveryForm();return false;" style="color:var(--accent);font-size:13px;text-decoration:none;">忘记密码？</a>
       </div>
     </form>
     
     <form id="recoveryForm" style="display:none;" onsubmit="return handleRecovery(event)">
       <div style="margin-bottom:16px;">
-        <input type="text" id="recoveryToken" placeholder="Recovery Token" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;font-family:'JetBrains Mono',monospace;" required>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Check your server console or environment variables</div>
+        <input type="text" id="recoveryToken" placeholder="恢复令牌" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;font-family:'JetBrains Mono',monospace;" required>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">请查看服务器控制台或环境变量</div>
       </div>
       <div style="margin-bottom:16px;">
-        <input type="password" id="recoveryNewPassword" placeholder="New Password" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" required minlength="8">
+        <input type="password" id="recoveryNewPassword" placeholder="新密码" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" required minlength="8">
       </div>
       <div style="margin-bottom:20px;">
-        <input type="password" id="recoveryNewPasswordConfirm" placeholder="Confirm New Password" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" required>
+        <input type="password" id="recoveryNewPasswordConfirm" placeholder="确认新密码" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" required>
       </div>
       <div id="recoveryError" style="display:none;color:var(--red);font-size:13px;margin-bottom:16px;padding:12px;background:rgba(239,68,68,0.1);border-radius:6px;border:1px solid rgba(239,68,68,0.3);"></div>
-      <button type="submit" id="recoveryBtn" style="width:100%;padding:14px;background:linear-gradient(135deg, var(--accent), var(--purple));color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;margin-bottom:12px;">Reset Password</button>
-      <button type="button" onclick="showLoginForm()" style="width:100%;padding:12px;background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;">← Back to Login</button>
+      <button type="submit" id="recoveryBtn" style="width:100%;padding:14px;background:linear-gradient(135deg, var(--accent), var(--purple));color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;margin-bottom:12px;">重置密码</button>
+      <button type="button" onclick="showLoginForm()" style="width:100%;padding:12px;background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;">← 返回登录</button>
     </form>
   </div>
 </div>
@@ -1374,52 +1374,52 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
   <aside class="sidebar">
     <div class="sidebar-header">
       <div class="logo">✨</div>
-      <div class="brand">Agent</div>
+      <div class="brand">仪表盘</div>
     </div>
     <nav class="nav">
       <div class="nav-item active" data-page="overview">
         <span class="icon">📊</span>
-        <span class="nav-text">Overview</span>
+        <span class="nav-text">概览</span>
       </div>
       <div class="nav-item" data-page="sessions">
         <span class="icon">🤖</span>
-        <span class="nav-text">Sessions</span>
+        <span class="nav-text">会话</span>
       </div>
       <div class="nav-item" data-page="costs">
         <span class="icon">💰</span>
-        <span class="nav-text">Costs</span>
+        <span class="nav-text">成本</span>
       </div>
       <div class="nav-item" data-page="limits">
         <span class="icon">📈</span>
-        <span class="nav-text">Limits</span>
+        <span class="nav-text">用量限制</span>
       </div>
       <div class="nav-item" data-page="memory">
         <span class="icon">🧠</span>
-        <span class="nav-text">Memory</span>
+        <span class="nav-text">记忆</span>
       </div>
       <div class="nav-item" data-page="files">
         <span class="icon">📁</span>
-        <span class="nav-text">Files</span>
+        <span class="nav-text">文件</span>
       </div>
       <div class="nav-item" data-page="logs">
         <span class="icon">📋</span>
-        <span class="nav-text">Logs</span>
+        <span class="nav-text">日志</span>
       </div>
       <div class="nav-item" data-page="feed">
         <span class="icon">⚡</span>
-        <span class="nav-text">Live Feed</span>
+        <span class="nav-text">实时动态</span>
       </div>
       <div class="nav-item" data-page="security">
         <span class="icon">🔒</span>
-        <span class="nav-text">Security</span>
+        <span class="nav-text">安全</span>
       </div>
       <div class="nav-item" data-page="sys-security">
         <span class="icon">🛡️</span>
-        <span class="nav-text">Sys Security</span>
+        <span class="nav-text">系统安全</span>
       </div>
       <div class="nav-item" data-page="config-editor">
         <span class="icon">⚙️</span>
-        <span class="nav-text">Config</span>
+        <span class="nav-text">配置</span>
       </div>
       <div class="nav-item" data-page="docker">
         <span class="icon">🐳</span>
@@ -1430,7 +1430,7 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
       <div id="mfaStatusIndicator" style="padding:4px 8px;margin-bottom:8px;font-size:10px;text-align:center;border-radius:6px;display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
       <div class="nav-item" onclick="handleLogout()" style="color:var(--red);margin-bottom:0;">
         <span class="icon">🚪</span>
-        <span class="nav-text">Logout</span>
+        <span class="nav-text">退出登录</span>
       </div>
     </div>
   </aside>
@@ -1439,22 +1439,22 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
     
     <div class="page active" id="overview">
       <div class="page-header">
-        <h1 class="page-title">Overview</h1>
-        <p class="page-subtitle">Agent activity and system performance</p>
+        <h1 class="page-title">概览</h1>
+        <p class="page-subtitle">Agent 活动与系统状态</p>
       </div>
 
       <div class="grid mb-24" style="grid-template-columns: repeat(3, 1fr);">
         <div class="card">
           <div class="metric green">
             <div class="metric-value"><span id="runningAgents">0</span></div>
-            <div class="metric-label">Running Agents</div>
-            <div class="metric-subtitle"><span id="totalSessions">0</span> total · <span id="activeSessions">0</span> active</div>
+            <div class="metric-label">运行中 Agent</div>
+            <div class="metric-subtitle">共 <span id="totalSessions">0</span> · 活跃 <span id="activeSessions">0</span></div>
           </div>
         </div>
         <div class="card">
           <div class="metric accent">
             <div class="metric-value" id="todaySpend">$0.00</div>
-            <div class="metric-label">Today's Spend</div>
+            <div class="metric-label">今日花费</div>
             <div class="metric-subtitle" id="todayTokensOut" style="font-family:'JetBrains Mono',monospace"></div>
           </div>
         </div>
@@ -1463,14 +1463,14 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
             <div style="display:flex;align-items:center;gap:8px;">
               <div class="metric-value" id="ovSessionPct">--%</div>
               <span id="overviewUsageWarn" style="font-size:20px;display:none;">⚠️</span>
-              <button onclick="scrapeCurrentProvider()" id="overviewScrapeBtn" title="Refresh now" style="padding:2px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;font-size:11px;line-height:1;">⟳</button>
+              <button onclick="scrapeCurrentProvider()" id="overviewScrapeBtn" title="立即刷新" style="padding:2px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;font-size:11px;line-height:1;">⟳</button>
               <div style="display:flex;align-items:center;gap:6px;">
-                <label style="position:relative;display:inline-block;width:36px;height:20px;cursor:pointer;border:1px solid rgba(255,255,255,0.3);border-radius:11px;padding:1px;" title="Auto-refresh usage every 2 min">
+                <label style="position:relative;display:inline-block;width:36px;height:20px;cursor:pointer;border:1px solid rgba(255,255,255,0.3);border-radius:11px;padding:1px;" title="每 2 分钟自动刷新用量">
                   <input type="checkbox" id="usageAutoRefresh" onchange="toggleUsageAutoRefresh(this.checked)" style="opacity:0;width:0;height:0;">
                   <span style="position:absolute;inset:0;background:var(--bg-tertiary);border-radius:10px;transition:0.3s;" id="usageToggleTrack"></span>
                   <span style="position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:0.3s;" id="usageToggleThumb"></span>
                 </label>
-                <span style="font-size:10px;color:var(--text-muted);" id="usageAutoLabel">Auto</span>
+                <span style="font-size:10px;color:var(--text-muted);" id="usageAutoLabel">自动</span>
               </div>
               <div style="display:flex;background:var(--bg-primary);border-radius:6px;overflow:hidden;border:1px solid var(--border);margin-left:4px;" id="providerSwitch">
                 <button onclick="switchProvider('claude')" id="provBtnClaude" style="padding:2px 10px;font-size:10px;font-weight:600;border:none;cursor:pointer;transition:0.2s;background:var(--accent);color:#fff;">Claude</button>
@@ -1484,13 +1484,13 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
             <div style="height:8px;background:var(--bg-primary);border-radius:4px;overflow:hidden;margin-top:8px;">
               <div id="overviewSessionBar" style="height:100%;border-radius:4px;width:0%;background:var(--green);transition:width 0.6s cubic-bezier(0.4,0,0.2,1);"></div>
             </div>
-            <div class="metric-subtitle" style="margin-top:6px;">Avg response: <span id="avgResponseTime">--</span></div>
+            <div class="metric-subtitle" style="margin-top:6px;">平均响应: <span id="avgResponseTime">--</span></div>
           </div>
         </div>
       </div>
 
       <div class="card mb-24">
-        <h3 class="card-title">System Health</h3>
+        <h3 class="card-title">系统健康</h3>
         <div class="system-grid">
           <div class="system-metric">
             <div class="radial-gauge">
@@ -1519,7 +1519,7 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
             </div>
             <div id="ramSparkline" style="margin-top:8px;"></div>
           </div>
-          <div class="system-metric" title="CPU temperature. On Mac, install osx-cpu-temp (brew install osx-cpu-temp) for a reading.">
+          <div class="system-metric" title="CPU 温度。Mac 上可安装 osx-cpu-temp (brew install osx-cpu-temp) 以显示读数。">
             <div class="radial-gauge">
               <svg viewBox="0 0 120 120">
                 <circle class="radial-gauge-bg" cx="60" cy="60" r="52"/>
@@ -1550,7 +1550,7 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
             <div style="text-align: center; padding-top: 20px;">
               <div style="font-size: 28px; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-bottom: 8px;" id="systemUptime">--</div>
               <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">UPTIME</div>
-              <div style="font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;" id="systemLoad">Load: --</div>
+              <div style="font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;" id="systemLoad">负载: --</div>
             </div>
           </div>
           <div class="system-metric">
@@ -1558,11 +1558,11 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
               <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">💥 Crashes</div>
               <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;">
                 <div style="font-size: 28px; font-weight: 700; font-family: 'JetBrains Mono', monospace;" id="systemCrashesToday">0</div>
-                <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">today</div>
+                <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">今日</div>
               </div>
               <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
                 <div style="font-size: 18px; font-weight: 600; font-family: 'JetBrains Mono', monospace;" id="systemCrashes">0</div>
-                <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">7-day</div>
+                <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">7 天</div>
               </div>
             </div>
           </div>
@@ -1571,67 +1571,67 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
       <div class="grid grid-2 mb-24">
         <div class="card">
-          <h3 class="card-title">Services Status</h3>
+          <h3 class="card-title">服务状态</h3>
           <div id="servicesStatus"></div>
         </div>
         <div class="card">
-          <h3 class="card-title">Cron Jobs</h3>
+          <h3 class="card-title">定时任务</h3>
           <div id="cronJobs" style="max-height:320px;overflow-y:auto;"></div>
         </div>
       </div>
 
       <div class="grid grid-2 mb-24">
         <div class="card">
-          <h3 class="card-title">Quick Actions</h3>
+          <h3 class="card-title">快捷操作</h3>
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
-            <button onclick="quickAction('restart-openclaw', event)" class="qa-btn qa-danger">🔄 Restart OpenClaw</button>
-            <button onclick="quickAction('restart-dashboard', event)" class="qa-btn">🔄 Restart Dashboard</button>
-            <button onclick="quickAction('clear-cache', event)" class="qa-btn">🗑️ Clear Cache</button>
-            <button onclick="scrapeClaudeUsage()" class="qa-btn">📊 Usage Scrape</button>
-            <button onclick="quickAction('restart-tailscale', event)" class="qa-btn">🌐 Restart Tailscale</button>
-            <button onclick="quickAction('update-openclaw', event)" class="qa-btn qa-danger">⬆️ Update OpenClaw</button>
-            <button onclick="quickAction('kill-tmux', event)" class="qa-btn">🧹 Kill Tmux Sessions</button>
-            <button onclick="quickAction('gc', event)" class="qa-btn">♻️ Git GC All</button>
-            <button onclick="quickAction('check-update', event)" class="qa-btn">🔍 Check Updates</button>
-            <button onclick="quickAction('sys-update', event)" class="qa-btn qa-danger">📦 Apt Update</button>
-            <button onclick="quickAction('disk-cleanup', event)" class="qa-btn">💾 Disk Cleanup</button>
-            <button onclick="quickAction('restart-claude', event)" class="qa-btn">🤖 Restart Claude Tmux</button>
+            <button onclick="quickAction('restart-openclaw', event)" class="qa-btn qa-danger">🔄 重启 OpenClaw</button>
+            <button onclick="quickAction('restart-dashboard', event)" class="qa-btn">🔄 重启仪表盘</button>
+            <button onclick="quickAction('clear-cache', event)" class="qa-btn">🗑️ 清除缓存</button>
+            <button onclick="scrapeClaudeUsage()" class="qa-btn">📊 抓取用量</button>
+            <button onclick="quickAction('restart-tailscale', event)" class="qa-btn">🌐 重启 Tailscale</button>
+            <button onclick="quickAction('update-openclaw', event)" class="qa-btn qa-danger">⬆️ 更新 OpenClaw</button>
+            <button onclick="quickAction('kill-tmux', event)" class="qa-btn">🧹 结束 Tmux 会话</button>
+            <button onclick="quickAction('gc', event)" class="qa-btn">♻️ Git GC 全部</button>
+            <button onclick="quickAction('check-update', event)" class="qa-btn">🔍 检查更新</button>
+            <button onclick="quickAction('sys-update', event)" class="qa-btn qa-danger">📦 Apt 更新</button>
+            <button onclick="quickAction('disk-cleanup', event)" class="qa-btn">💾 磁盘清理</button>
+            <button onclick="quickAction('restart-claude', event)" class="qa-btn">🤖 重启 Claude Tmux</button>
           </div>
         </div>
         <div class="card">
-          <h3 class="card-title">Tailscale Status</h3>
+          <h3 class="card-title">Tailscale 状态</h3>
           <div id="tailscaleStatus" style="display:flex;flex-direction:column;gap:12px;">
-            <div style="font-size:13px;color:var(--text-muted);">Loading...</div>
+            <div style="font-size:13px;color:var(--text-muted);">加载中...</div>
           </div>
         </div>
       </div>
 
       <div class="grid grid-2 mb-24">
         <div class="card">
-          <h3 class="card-title">Lifetime Stats</h3>
+          <h3 class="card-title">累计统计</h3>
           <div id="lifetimeStats" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;">
-            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">Total Tokens</div><div class="mono" style="font-size:20px;font-weight:700;" id="ltTokens">--</div></div>
-            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">Total Messages</div><div class="mono" style="font-size:20px;font-weight:700;" id="ltMessages">--</div></div>
-            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">Total Cost</div><div class="mono" style="font-size:20px;font-weight:700;color:var(--accent);" id="ltCost">--</div></div>
-            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">Total Sessions</div><div class="mono" style="font-size:20px;font-weight:700;" id="ltSessions">--</div></div>
-            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">First Session</div><div style="font-size:13px;font-weight:600;" id="ltFirstDate">--</div></div>
-            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">Days Active</div><div style="font-size:20px;font-weight:700;color:var(--green);" id="ltDaysActive">--</div></div>
+            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">总 Token 数</div><div class="mono" style="font-size:20px;font-weight:700;" id="ltTokens">--</div></div>
+            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">总消息数</div><div class="mono" style="font-size:20px;font-weight:700;" id="ltMessages">--</div></div>
+            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">总花费</div><div class="mono" style="font-size:20px;font-weight:700;color:var(--accent);" id="ltCost">--</div></div>
+            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">总会话数</div><div class="mono" style="font-size:20px;font-weight:700;" id="ltSessions">--</div></div>
+            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">首次会话</div><div style="font-size:13px;font-weight:600;" id="ltFirstDate">--</div></div>
+            <div><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;">活跃天数</div><div style="font-size:20px;font-weight:700;color:var(--green);" id="ltDaysActive">--</div></div>
           </div>
         </div>
         <div class="card">
-          <h3 class="card-title">Activity Streak</h3>
+          <h3 class="card-title">活跃连续</h3>
           <div style="display:flex;align-items:center;gap:24px;">
             <div style="text-align:center;">
               <div style="font-size:48px;margin-bottom:8px;">🔥</div>
               <div style="font-size:36px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent);" id="currentStreak">0</div>
-              <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;">Current Streak</div>
+              <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;">当前连续</div>
             </div>
             <div style="flex:1;">
               <div style="margin-bottom:12px;">
-                <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">Longest Streak</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">最长连续</div>
                 <div style="font-size:24px;font-weight:700;font-family:'JetBrains Mono',monospace;" id="longestStreak">0</div>
               </div>
-              <div style="font-size:10px;color:var(--text-muted);margin-bottom:8px;">Last 30 Days</div>
+              <div style="font-size:10px;color:var(--text-muted);margin-bottom:8px;">最近 30 天</div>
               <div id="streakCalendar" style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px;"></div>
             </div>
           </div>
@@ -1640,34 +1640,34 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
       <div class="grid grid-2 mb-24" style="align-items:start;">
         <div class="card">
-          <h3 class="card-title">Recent Activity</h3>
+          <h3 class="card-title">最近活动</h3>
           <div class="activity-feed" id="recentActivity" style="max-height:400px;overflow-y:auto;"></div>
-          <a href="#" class="view-all-link" data-page="sessions">View All Sessions →</a>
+          <a href="#" class="view-all-link" data-page="sessions">查看全部会话 →</a>
         </div>
         <div>
           <div class="card mb-24">
-            <h3 class="card-title">Daily Spend (Last 7 Days)</h3>
+            <h3 class="card-title">每日花费（最近 7 天）</h3>
             <div class="bar-chart" id="dailySpendChart"></div>
           </div>
           <div class="card">
-            <h3 class="card-title">Memory Files</h3>
+            <h3 class="card-title">记忆文件</h3>
             <div id="memoryFiles"></div>
           </div>
         </div>
       </div>
 
       <div class="card mb-24">
-        <h3 class="card-title">Git Activity (7 Days)</h3>
+        <h3 class="card-title">Git 活动（7 天）</h3>
         <div id="gitActivity" style="max-height:320px;overflow-y:auto;"></div>
       </div>
 
       <div class="grid grid-2 mb-24">
         <div class="card">
-          <h3 class="card-title">Today's Token Breakdown by Model</h3>
+          <h3 class="card-title">今日各模型 Token 分布</h3>
           <div id="tokenBreakdown"></div>
         </div>
         <div class="card">
-          <h3 class="card-title">Session Models</h3>
+          <h3 class="card-title">会话模型</h3>
           <div id="sessionModels"></div>
         </div>
       </div>
@@ -1675,70 +1675,70 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
     <div class="page" id="sessions">
       <div class="page-header">
-        <h1 class="page-title">Sessions</h1>
-        <p class="page-subtitle">All agent sessions and their activity</p>
+        <h1 class="page-title">会话</h1>
+        <p class="page-subtitle">全部 Agent 会话及活动</p>
       </div>
 
       <div class="card mb-24" id="sessionsStatsBar" style="padding:16px 24px;">
         <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center;">
           <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Sessions</span>
+            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">会话</span>
             <span class="mono" style="font-size:20px;font-weight:700;" id="statsSessionCount">0</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Tokens</span>
+            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Token</span>
             <span class="mono" style="font-size:20px;font-weight:700;" id="statsTotalTokens">0</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Cost</span>
+            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">花费</span>
             <span class="mono" style="font-size:20px;font-weight:700;color:var(--accent);" id="statsTotalCost">$0.00</span>
           </div>
         </div>
       </div>
 
       <div class="card mb-24" style="padding:16px 24px;">
-        <h3 class="card-title" style="margin-bottom:12px;">Session Timeline</h3>
+        <h3 class="card-title" style="margin-bottom:12px;">会话时间线</h3>
         <div id="timelineCanvas" style="min-height:60px;"></div>
       </div>
 
 
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px;padding:16px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;">
         <div class="filter-chips" id="statusFilters">
-          <div class="chip active" data-filter="all">All</div>
-          <div class="chip" data-filter="running">Active</div>
-          <div class="chip" data-filter="complete">Idle</div>
-          <div class="chip" data-filter="subagent">Subs</div>
-          <div class="chip" data-filter="cron">Cron</div>
-          <div class="chip" data-filter="group">Groups</div>
+          <div class="chip active" data-filter="all">全部</div>
+          <div class="chip" data-filter="running">活跃</div>
+          <div class="chip" data-filter="complete">空闲</div>
+          <div class="chip" data-filter="subagent">子任务</div>
+          <div class="chip" data-filter="cron">定时</div>
+          <div class="chip" data-filter="group">分组</div>
         </div>
         <div style="width:1px;height:24px;background:var(--border);"></div>
         <div class="filter-chips" id="modelFilters">
-          <div class="chip active" data-model="all">All Models</div>
+          <div class="chip active" data-model="all">全部模型</div>
           <div class="chip" data-model="opus-4-6">Opus</div>
           <div class="chip" data-model="sonnet">Sonnet</div>
           <div class="chip" data-model="gemini">Gemini</div>
         </div>
         <div style="width:1px;height:24px;background:var(--border);"></div>
         <div class="filter-chips" id="dateFilters">
-          <div class="chip" data-range="today">Today</div>
-          <div class="chip active" data-range="7d">7d</div>
-          <div class="chip" data-range="30d">30d</div>
-          <div class="chip" data-range="all">All</div>
+          <div class="chip" data-range="today">今天</div>
+          <div class="chip active" data-range="7d">7 天</div>
+          <div class="chip" data-range="30d">30 天</div>
+          <div class="chip" data-range="all">全部</div>
         </div>
-        <input type="text" class="search-box" placeholder="🔍 Search..." id="sessionSearch" style="min-width:150px;max-width:250px;">
+        <input type="text" class="search-box" placeholder="🔍 搜索..." id="sessionSearch" style="min-width:150px;max-width:250px;">
       </div>
 
       <div class="sessions-table">
         <div class="table-header" style="grid-template-columns: 24px 32px 180px 70px 140px 90px 80px 1fr 90px;">
           <div></div>
           <div></div>
-          <div class="sortable" data-sort="label">Name</div>
-          <div class="sortable" data-sort="type">Type</div>
-          <div class="sortable" data-sort="model">Model</div>
-          <div class="sortable" data-sort="tokens">Tokens</div>
-          <div class="sortable" data-sort="cost">Cost</div>
-          <div>Last Message</div>
-          <div class="sortable" data-sort="updated">Updated</div>
+          <div class="sortable" data-sort="label">名称</div>
+          <div class="sortable" data-sort="type">类型</div>
+          <div class="sortable" data-sort="model">模型</div>
+          <div class="sortable" data-sort="tokens">Token</div>
+          <div class="sortable" data-sort="cost">花费</div>
+          <div>最后消息</div>
+          <div class="sortable" data-sort="updated">更新</div>
         </div>
         <div id="sessionsTableBody"></div>
       </div>
@@ -1746,22 +1746,22 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
     <div class="page" id="limits">
       <div class="page-header">
-        <h1 class="page-title">Rate Limits</h1>
-        <p class="page-subtitle">Claude Max 5x · 5-hour rolling usage windows</p>
+        <h1 class="page-title">用量限制</h1>
+        <p class="page-subtitle">Claude 最高 5 倍 · 5 小时滚动用量窗口</p>
       </div>
 
       <div class="card mb-24">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-          <h3 class="card-title" style="margin:0;">Claude Code Usage (Anthropic)</h3>
+          <h3 class="card-title" style="margin:0;">Claude Code 用量 (Anthropic)</h3>
           <div style="display:flex;align-items:center;gap:12px;">
-            <span style="font-size:11px;color:var(--text-muted);" id="claudeUsageScrapedAt">Not scraped yet</span>
-            <button onclick="scrapeClaudeUsage()" style="padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);cursor:pointer;font-size:12px;" id="scrapeBtn">⟳ Refresh</button>
+            <span style="font-size:11px;color:var(--text-muted);" id="claudeUsageScrapedAt">尚未抓取</span>
+            <button onclick="scrapeClaudeUsage()" style="padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);cursor:pointer;font-size:12px;" id="scrapeBtn">⟳ 刷新</button>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:20px;" id="claudeUsageBars">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-              <span style="font-weight:600;font-size:14px;">Session</span>
+              <span style="font-weight:600;font-size:14px;">会话</span>
               <span class="mono" style="font-size:12px;color:var(--text-secondary);" id="cuSessionLabel">--</span>
             </div>
             <div style="height:24px;background:var(--bg-primary);border-radius:12px;overflow:hidden;position:relative;">
@@ -1772,7 +1772,7 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
           </div>
           <div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-              <span style="font-weight:600;font-size:14px;">Weekly (All Models)</span>
+              <span style="font-weight:600;font-size:14px;">周用量（全部模型）</span>
               <span class="mono" style="font-size:12px;color:var(--text-secondary);" id="cuWeeklyLabel">--</span>
             </div>
             <div style="height:24px;background:var(--bg-primary);border-radius:12px;overflow:hidden;position:relative;">
@@ -1783,7 +1783,7 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
           </div>
           <div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-              <span style="font-weight:600;font-size:14px;">Weekly (Sonnet)</span>
+              <span style="font-weight:600;font-size:14px;">周用量（Sonnet）</span>
               <span class="mono" style="font-size:12px;color:var(--text-secondary);" id="cuSonnetLabel">--</span>
             </div>
             <div style="height:24px;background:var(--bg-primary);border-radius:12px;overflow:hidden;position:relative;">
@@ -1797,10 +1797,10 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
       <div class="card mb-24">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-          <h3 class="card-title" style="margin:0;">Gemini Usage (Google)</h3>
+          <h3 class="card-title" style="margin:0;">Gemini 用量 (Google)</h3>
           <div style="display:flex;align-items:center;gap:12px;">
-            <span style="font-size:11px;color:var(--text-muted);" id="geminiUsageScrapedAt">Not scraped yet</span>
-            <button onclick="scrapeGeminiUsage()" style="padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);cursor:pointer;font-size:12px;" id="geminiScrapeBtn">⟳ Refresh</button>
+            <span style="font-size:11px;color:var(--text-muted);" id="geminiUsageScrapedAt">尚未抓取</span>
+            <button onclick="scrapeGeminiUsage()" style="padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);cursor:pointer;font-size:12px;" id="geminiScrapeBtn">⟳ 刷新</button>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:20px;" id="geminiUsageBars"></div>
@@ -1810,31 +1810,31 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
         <div class="card">
           <div class="metric accent">
             <div class="metric-value" id="opusUsageLimits">0%</div>
-            <div class="metric-label">Opus 5h Window</div>
+            <div class="metric-label">Opus 5 小时窗口</div>
           </div>
         </div>
         <div class="card">
           <div class="metric">
             <div class="metric-value" id="totalCalls">0</div>
-            <div class="metric-label">API Calls (5h)</div>
+            <div class="metric-label">API 调用（5 小时）</div>
           </div>
         </div>
         <div class="card">
           <div class="metric">
             <div class="metric-value" id="windowCost">$0.00</div>
-            <div class="metric-label">Window Cost</div>
+            <div class="metric-label">窗口花费</div>
           </div>
         </div>
         <div class="card">
           <div class="metric">
             <div class="metric-value" id="burnRateDisplay">--</div>
-            <div class="metric-label">Burn Rate (tok/min)</div>
+            <div class="metric-label">消耗速率（Token/分钟）</div>
           </div>
         </div>
       </div>
 
       <div class="card mb-24">
-        <h3 class="card-title">Output Token Usage</h3>
+        <h3 class="card-title">输出 Token 用量</h3>
         <div style="display:flex;flex-direction:column;gap:28px;margin-top:8px;">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
@@ -1861,84 +1861,84 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
       <div class="grid grid-3 mb-24">
         <div class="card" id="timeToLimitCard">
-          <h3 class="card-title">Est. Time to Limit</h3>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;" id="timeToLimitValue">Safe</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:8px;" id="timeToLimitSub">Low usage</div>
+          <h3 class="card-title">预计触及限制时间</h3>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;" id="timeToLimitValue">安全</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:8px;" id="timeToLimitSub">用量较低</div>
         </div>
         <div class="card">
-          <h3 class="card-title">Window Resets In</h3>
+          <h3 class="card-title">窗口重置剩余</h3>
           <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;" id="windowResetValue">--</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:8px;" id="windowResetSub"></div>
         </div>
         <div class="card">
-          <h3 class="card-title">Cost Per Minute</h3>
+          <h3 class="card-title">每分钟花费</h3>
           <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--accent);" id="costPerMinValue">$0.00</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:8px;" id="costPerMinSub">Last 30 minutes</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:8px;" id="costPerMinSub">最近 30 分钟</div>
         </div>
       </div>
 
       <div class="grid grid-2 mb-24">
         <div class="card">
-          <h3 class="card-title">Model Usage Breakdown</h3>
+          <h3 class="card-title">模型用量分布</h3>
           <div id="modelUsageDonut" style="display:flex;align-items:center;justify-content:center;min-height:300px;"></div>
         </div>
         <div class="card">
-          <h3 class="card-title">Window Cost Breakdown</h3>
+          <h3 class="card-title">窗口花费分布</h3>
           <div id="windowBreakdown"></div>
         </div>
       </div>
 
       <div class="card mb-24">
-        <h3 class="card-title">Recent API Calls</h3>
+        <h3 class="card-title">最近 API 调用</h3>
         <div id="recentCalls" style="max-height:360px;overflow-y:auto;"></div>
       </div>
     </div>
 
     <div class="page" id="costs">
       <div class="page-header">
-        <h1 class="page-title">Costs</h1>
-        <p class="page-subtitle">Spending breakdown and trends</p>
+        <h1 class="page-title">成本</h1>
+        <p class="page-subtitle">花费明细与趋势</p>
       </div>
 
       <div class="grid grid-4 mb-24">
         <div class="card">
           <div class="metric accent">
             <div class="metric-value" id="costToday">$0.00</div>
-            <div class="metric-label">Today</div>
+            <div class="metric-label">今日</div>
           </div>
         </div>
         <div class="card">
           <div class="metric accent">
             <div class="metric-value" id="costWeek">$0.00</div>
-            <div class="metric-label">This Week</div>
+            <div class="metric-label">本周</div>
           </div>
         </div>
         <div class="card">
           <div class="metric accent">
             <div class="metric-value" id="costTotal">$0.00</div>
-            <div class="metric-label">All Time</div>
+            <div class="metric-label">累计</div>
           </div>
         </div>
         <div class="card">
           <div class="metric">
             <div class="metric-value" id="costAvg">$0.00</div>
-            <div class="metric-label">Avg/Day</div>
+            <div class="metric-label">日均</div>
           </div>
         </div>
       </div>
 
       <div class="card mb-24">
-        <h3 class="card-title">Daily Spend Trend (Last 14 Days)</h3>
+        <h3 class="card-title">每日花费趋势（最近 14 天）</h3>
         <div id="costTrendChart" style="min-height:240px;"></div>
       </div>
 
       <div class="grid grid-2">
         <div class="card">
-          <h3 class="card-title">Cost by Model</h3>
+          <h3 class="card-title">按模型花费</h3>
           <div id="costByModel"></div>
         </div>
         <div class="card">
-          <h3 class="card-title">Top Sessions</h3>
+          <h3 class="card-title">花费最高会话</h3>
           <div id="topSessions"></div>
         </div>
       </div>
@@ -1946,48 +1946,48 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
     <div class="page" id="feed">
       <div class="page-header">
-        <h1 class="page-title">Live Feed</h1>
-        <p class="page-subtitle">Real-time agent activity stream — all sessions</p>
+        <h1 class="page-title">实时动态</h1>
+        <p class="page-subtitle">所有会话的实时活动流</p>
       </div>
 
       <div class="feed-controls" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
         <div style="font-size: 13px; color: var(--text-secondary);">
-          <span class="status-indicator"></span> Live
+          <span class="status-indicator"></span> 实时
         </div>
         <select id="feedSessionFilter" onchange="applyFeedFilter()" style="background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px;">
           <option value="all">All Sessions</option>
         </select>
         <select id="feedRoleFilter" onchange="applyFeedFilter()" style="background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px;">
-          <option value="all">All Roles</option>
-          <option value="user">User</option>
-          <option value="assistant">Assistant</option>
+          <option value="all">全部角色</option>
+          <option value="user">用户</option>
+          <option value="assistant">助手</option>
         </select>
         <div style="position:relative;flex:1;min-width:200px;max-width:300px;">
-          <input type="text" id="feedSearchInput" placeholder="🔍 Search feed..." style="width:100%;padding:4px 28px 4px 8px;background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;font-size:12px;">
+          <input type="text" id="feedSearchInput" placeholder="🔍 搜索动态..." style="width:100%;padding:4px 28px 4px 8px;background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;font-size:12px;">
           <button onclick="clearFeedSearch()" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;padding:2px 6px;">✕</button>
         </div>
-        <button class="pause-btn" id="pauseBtn">▶ Start</button>
-        <button onclick="document.getElementById('feedStream').innerHTML=''" style="background:var(--bg-secondary);color:var(--text-secondary);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;">Clear</button>
+        <button class="pause-btn" id="pauseBtn">▶ 开始</button>
+        <button onclick="document.getElementById('feedStream').innerHTML=''" style="background:var(--bg-secondary);color:var(--text-secondary);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;">清空</button>
       </div>
 
       <div class="card">
-        <div class="feed-stream" id="feedStream"><div style="text-align:center;padding:40px;color:var(--text-muted);font-size:14px;">Click <b>▶ Start</b> to begin streaming</div></div>
+        <div class="feed-stream" id="feedStream"><div style="text-align:center;padding:40px;color:var(--text-muted);font-size:14px;">点击 <b>▶ 开始</b> 开始接收动态</div></div>
       </div>
     </div>
 
     <div class="page" id="memory">
       <div class="page-header">
-        <h1 class="page-title">Memory</h1>
-        <p class="page-subtitle">Agent memory files and daily notes</p>
+        <h1 class="page-title">记忆</h1>
+        <p class="page-subtitle">Agent 记忆文件与每日笔记</p>
       </div>
 
       <div class="grid grid-2 mb-24">
         <div class="card">
-          <h3 class="card-title">Memory Files</h3>
+          <h3 class="card-title">记忆文件</h3>
           <div id="memoryFilesList" style="max-height:600px;overflow-y:auto;"></div>
         </div>
         <div class="card">
-          <h3 class="card-title" id="memoryFileTitle">Select a file</h3>
+          <h3 class="card-title" id="memoryFileTitle">选择文件</h3>
           <div id="memoryFileContent" style="max-height:600px;overflow-y:auto;white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--text-primary);"></div>
         </div>
       </div>
@@ -1995,24 +1995,24 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
     <div class="page" id="files">
       <div class="page-header">
-        <h1 class="page-title">Files</h1>
-        <p class="page-subtitle">Key workspace and config files</p>
+        <h1 class="page-title">文件</h1>
+        <p class="page-subtitle">工作区与配置关键文件</p>
       </div>
 
       <div class="grid grid-2 mb-24">
         <div class="card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-            <h3 class="card-title" style="margin-bottom:0;flex:1;">Key Files</h3>
-            <button onclick="window.fetchKeyFiles()" style="padding:4px 10px;background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border);border-radius:6px;font-size:11px;cursor:pointer;">↻ Refresh</button>
+            <h3 class="card-title" style="margin-bottom:0;flex:1;">关键文件</h3>
+            <button onclick="window.fetchKeyFiles()" style="padding:4px 10px;background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border);border-radius:6px;font-size:11px;cursor:pointer;">↻ 刷新</button>
           </div>
           <div id="keyFilesList" style="max-height:572px;overflow-y:auto;"></div>
         </div>
         <div class="card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
-            <h3 class="card-title" id="keyFileTitle" style="margin-bottom:0;flex:1;">Select a file</h3>
-            <button id="keyFileEditBtn" onclick="window.editKeyFile()" style="display:none;padding:6px 14px;background:var(--accent);color:white;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">Edit</button>
-            <button id="keyFileSaveBtn" onclick="window.saveKeyFile()" style="display:none;padding:6px 14px;background:var(--green);color:white;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">Save</button>
-            <button id="keyFileCancelBtn" onclick="window.cancelEditKeyFile()" style="display:none;padding:6px 14px;background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">Cancel</button>
+            <h3 class="card-title" id="keyFileTitle" style="margin-bottom:0;flex:1;">选择文件</h3>
+            <button id="keyFileEditBtn" onclick="window.editKeyFile()" style="display:none;padding:6px 14px;background:var(--accent);color:white;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">编辑</button>
+            <button id="keyFileSaveBtn" onclick="window.saveKeyFile()" style="display:none;padding:6px 14px;background:var(--green);color:white;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">保存</button>
+            <button id="keyFileCancelBtn" onclick="window.cancelEditKeyFile()" style="display:none;padding:6px 14px;background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">取消</button>
           </div>
           <div id="keyFileContent" style="max-height:560px;overflow-y:auto;white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--text-primary);"></div>
           <textarea id="keyFileEditor" style="display:none;width:100%;height:560px;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:12px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;resize:vertical;"></textarea>
@@ -2022,76 +2022,75 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
     <div class="page" id="logs">
       <div class="page-header">
-        <h1 class="page-title">Logs</h1>
-        <p class="page-subtitle">System and service logs viewer</p>
+        <h1 class="page-title">日志</h1>
+        <p class="page-subtitle">系统与服务日志查看</p>
       </div>
 
       <div class="card mb-24" style="padding:16px 24px;">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
           <select id="logService" style="padding:8px 12px;background:var(--bg-tertiary);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;font-size:14px;font-weight:500;">
             <option value="openclaw">OpenClaw</option>
-            <option value="agent-dashboard">Agent Dashboard</option>
+            <option value="agent-dashboard">Agent 仪表盘</option>
             <option value="tailscaled">Tailscaled</option>
           </select>
           <input type="number" id="logLines" value="100" min="10" max="1000" step="10" style="width:100px;padding:8px 12px;background:var(--bg-tertiary);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;font-size:14px;">
-          <span style="font-size:13px;color:var(--text-muted);">lines</span>
-          <button onclick="fetchLogs()" style="padding:8px 16px;background:linear-gradient(135deg,var(--accent),var(--purple));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;">🔄 Refresh</button>
+          <span style="font-size:13px;color:var(--text-muted);">行</span>
+          <button onclick="fetchLogs()" style="padding:8px 16px;background:linear-gradient(135deg,var(--accent),var(--purple));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;">🔄 刷新</button>
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-left:auto;">
             <input type="checkbox" id="logAutoRefresh" onchange="toggleLogAutoRefresh(this.checked)" style="width:18px;height:18px;cursor:pointer;">
-            <span style="font-size:14px;font-weight:500;">Auto-refresh (5s)</span>
+            <span style="font-size:14px;font-weight:500;">自动刷新（5 秒）</span>
           </label>
         </div>
       </div>
 
       <div class="card">
         <div id="logViewer" style="background:var(--bg-primary);border-radius:8px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--text-primary);max-height:700px;overflow-y:auto;white-space:pre-wrap;word-wrap:break-word;">
-          <div style="color:var(--text-muted);">Click Refresh to load logs...</div>
+          <div style="color:var(--text-muted);">点击刷新加载日志...</div>
         </div>
       </div>
     </div>
 
     <div class="page" id="security">
       <div class="page-header">
-        <h1 class="page-title">Security</h1>
-        <p class="page-subtitle">Authentication and security settings</p>
+        <h1 class="page-title">安全</h1>
+        <p class="page-subtitle">认证与安全设置</p>
       </div>
 
       <div class="card mb-24">
-        <div class="card-title">🔑 Change Password</div>
+        <div class="card-title">🔑 修改密码</div>
         
         <form onsubmit="return handleChangePassword(event)" style="max-width:500px;">
           <div style="margin-bottom:16px;">
-            <input type="password" id="currentPassword" placeholder="Current Password" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="current-password" required>
+            <input type="password" id="currentPassword" placeholder="当前密码" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="current-password" required>
           </div>
           <div style="margin-bottom:16px;">
-            <input type="password" id="newPassword" placeholder="New Password" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="new-password" required minlength="8">
+            <input type="password" id="newPassword" placeholder="新密码" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="new-password" required minlength="8">
           </div>
           <div style="margin-bottom:20px;">
-            <input type="password" id="newPasswordConfirm" placeholder="Confirm New Password" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="new-password" required>
+            <input type="password" id="newPasswordConfirm" placeholder="确认新密码" style="width:100%;padding:14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;" autocomplete="new-password" required>
           </div>
           <div id="changePasswordError" style="display:none;color:var(--red);font-size:13px;margin-bottom:16px;padding:12px;background:rgba(239,68,68,0.1);border-radius:6px;border:1px solid rgba(239,68,68,0.3);"></div>
           <button type="submit" id="changePasswordBtn" style="padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--purple));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;">
-            Change Password
+            修改密码
           </button>
         </form>
         
         <div style="margin-top:16px;padding:12px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);border-radius:8px;">
           <div style="font-size:12px;color:var(--text-secondary);">
-            <strong>Forgot your password?</strong> Use the recovery token from your server console or environment variables to reset it via the login screen.
+            <strong>忘记密码？</strong> 使用服务器控制台或环境变量中的恢复令牌，在登录页重置。
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">🔐 Two-Factor Authentication (TOTP)</div>
+        <div class="card-title">🔐 双因素认证 (TOTP)</div>
         
         <div id="mfaDisabledView" style="display:none;">
           <p style="color:var(--text-secondary);margin-bottom:24px;line-height:1.6;">
-            Add an extra layer of security by enabling TOTP-based two-factor authentication. 
-            You'll need an authenticator app like Google Authenticator or Authy.
+            启用基于 TOTP 的双因素认证可增加一层安全保护。需要配合 Google Authenticator 或 Authy 等验证器应用使用。
           </p>
           <button onclick="setupMFA()" id="enableMfaBtn" style="padding:12px 24px;background:linear-gradient(135deg,var(--green),#059669);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;">
-            ✅ Enable MFA
+            ✅ 启用 MFA
           </button>
         </div>
 
@@ -2100,35 +2099,35 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
             <div style="display:flex;align-items:center;gap:12px;">
               <span style="font-size:24px;">✅</span>
               <div>
-                <div style="font-weight:600;color:var(--green);margin-bottom:4px;">MFA is enabled</div>
-                <div style="font-size:13px;color:var(--text-secondary);">Your account is protected with two-factor authentication</div>
+                <div style="font-weight:600;color:var(--green);margin-bottom:4px;">MFA 已启用</div>
+                <div style="font-size:13px;color:var(--text-secondary);">您的账号已受双因素认证保护</div>
               </div>
             </div>
           </div>
           <button onclick="disableMFA()" id="disableMfaBtn" style="padding:12px 24px;background:linear-gradient(135deg,var(--red),#dc2626);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;">
-            ⚠️ Disable MFA
+            ⚠️ 关闭 MFA
           </button>
         </div>
 
         <div id="mfaSetupView" style="display:none;">
           <p style="color:var(--text-secondary);margin-bottom:16px;line-height:1.6;">
-            Scan this QR code with your authenticator app:
+            使用验证器应用扫描此二维码：
           </p>
           <div id="qrCodeContainer" style="display:flex;justify-content:center;margin:24px 0;padding:24px;background:white;border-radius:12px;"></div>
           <div style="margin-bottom:24px;">
-            <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Or enter this secret manually:</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">或手动输入此密钥：</div>
             <div style="padding:12px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:14px;word-break:break-all;" id="mfaSecretDisplay"></div>
           </div>
           <div style="margin-bottom:16px;">
-            <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Enter the 6-digit code from your authenticator app to verify:</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">输入验证器应用中的 6 位验证码以确认：</div>
             <input type="text" id="mfaVerifyCode" placeholder="000000" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" style="width:200px;padding:12px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:18px;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:0.5em;">
             <div id="mfaVerifyError" style="display:none;color:var(--red);font-size:12px;margin-top:8px;"></div>
           </div>
           <button onclick="confirmMFASetup()" id="confirmMfaBtn" style="padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--purple));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;">
-            ✅ Verify & Enable
+            ✅ 验证并启用
           </button>
           <button onclick="cancelMFASetup()" style="padding:12px 24px;background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border);border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;margin-left:12px;">
-            Cancel
+            取消
           </button>
         </div>
       </div>
@@ -2136,81 +2135,81 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
     <div class="page" id="sys-security">
       <div class="page-header">
-        <h1 class="page-title">System Security</h1>
-        <p class="page-subtitle">Firewall, ports, fail2ban and SSH monitoring</p>
+        <h1 class="page-title">系统安全</h1>
+        <p class="page-subtitle">防火墙、端口、fail2ban 与 SSH 监控</p>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
         <div class="card">
-          <div class="card-title">🔥 Firewall (UFW)</div>
-          <pre id="secUfw" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">Loading...</pre>
+          <div class="card-title">🔥 防火墙 (UFW)</div>
+          <pre id="secUfw" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">加载中...</pre>
         </div>
         <div class="card">
-          <div class="card-title">🚪 Open Ports</div>
-          <pre id="secPorts" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">Loading...</pre>
+          <div class="card-title">🚪 开放端口</div>
+          <pre id="secPorts" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">加载中...</pre>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
         <div class="card">
-          <div class="card-title">🛡️ Fail2ban Status</div>
-          <pre id="secF2b" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">Loading...</pre>
+          <div class="card-title">🛡️ Fail2ban 状态</div>
+          <pre id="secF2b" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">加载中...</pre>
         </div>
         <div class="card">
-          <div class="card-title">🔑 Failed SSH Logins (last 50)</div>
-          <pre id="secSsh" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">Loading...</pre>
+          <div class="card-title">🔑 SSH 失败登录（最近 50 条）</div>
+          <pre id="secSsh" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">加载中...</pre>
         </div>
       </div>
       <div class="card" style="margin-top:16px;">
-        <div class="card-title">🔍 OpenClaw Security Audit</div>
-        <pre id="secAudit" style="font-size:12px;max-height:400px;overflow-y:auto;white-space:pre-wrap;">Loading...</pre>
+        <div class="card-title">🔍 OpenClaw 安全审计</div>
+        <pre id="secAudit" style="font-size:12px;max-height:400px;overflow-y:auto;white-space:pre-wrap;">加载中...</pre>
       </div>
     </div>
 
     <div class="page" id="config-editor">
       <div class="page-header">
-        <h1 class="page-title">Config Editor</h1>
-        <p class="page-subtitle">Edit OpenClaw configuration</p>
+        <h1 class="page-title">配置编辑</h1>
+        <p class="page-subtitle">编辑 OpenClaw 配置</p>
       </div>
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div class="card-title" style="margin:0;">📝 openclaw.json</div>
           <div style="display:flex;gap:8px;">
-            <button onclick="loadConfig()" style="padding:8px 16px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);cursor:pointer;font-size:13px;">↻ Reload</button>
-            <button onclick="saveConfig()" id="configSaveBtn" style="padding:8px 16px;background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;">💾 Save & Restart</button>
+            <button onclick="loadConfig()" style="padding:8px 16px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);cursor:pointer;font-size:13px;">↻ 重新加载</button>
+            <button onclick="saveConfig()" id="configSaveBtn" style="padding:8px 16px;background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;">💾 保存并重启</button>
           </div>
         </div>
         <div id="configError" style="display:none;color:var(--red);font-size:12px;margin-bottom:12px;padding:10px;background:rgba(239,68,68,0.1);border-radius:6px;border:1px solid rgba(239,68,68,0.3);"></div>
         <div id="configSuccess" style="display:none;color:var(--green);font-size:12px;margin-bottom:12px;padding:10px;background:rgba(16,185,129,0.1);border-radius:6px;border:1px solid rgba(16,185,129,0.3);"></div>
-        <textarea id="configTextarea" spellcheck="false" style="width:100%;min-height:500px;padding:16px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.5;resize:vertical;tab-size:2;" placeholder="Loading..."></textarea>
-        <div style="margin-top:8px;font-size:11px;color:var(--text-muted);">⚠️ Saving will create a backup and restart the OpenClaw gateway. Be careful with changes.</div>
+        <textarea id="configTextarea" spellcheck="false" style="width:100%;min-height:500px;padding:16px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.5;resize:vertical;tab-size:2;" placeholder="加载中..."></textarea>
+        <div style="margin-top:8px;font-size:11px;color:var(--text-muted);">⚠️ 保存将创建备份并重启 OpenClaw 网关，请谨慎修改。</div>
       </div>
     </div>
 
     <div class="page" id="docker">
       <div class="page-header">
         <h1 class="page-title">Docker</h1>
-        <p class="page-subtitle">Containers, images and system info</p>
+        <p class="page-subtitle">容器、镜像与系统信息</p>
       </div>
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <div class="card-title" style="margin:0;">📦 Containers</div>
+          <div class="card-title" style="margin:0;">📦 容器</div>
           <div style="display:flex;gap:8px;">
-            <button onclick="dockerAction('prune-containers')" style="padding:6px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--red);cursor:pointer;font-size:12px;">🗑 Prune Stopped</button>
-            <button onclick="loadDocker()" style="padding:6px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);cursor:pointer;font-size:12px;">↻ Refresh</button>
+            <button onclick="dockerAction('prune-containers')" style="padding:6px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--red);cursor:pointer;font-size:12px;">🗑 清理已停止</button>
+            <button onclick="loadDocker()" style="padding:6px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);cursor:pointer;font-size:12px;">↻ 刷新</button>
           </div>
         </div>
-        <div id="dockerContainers" style="overflow-x:auto;"><div style="color:var(--text-muted);font-size:13px;">Loading...</div></div>
+        <div id="dockerContainers" style="overflow-x:auto;"><div style="color:var(--text-muted);font-size:13px;">加载中...</div></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <div class="card-title" style="margin:0;">💿 Images</div>
-            <button onclick="dockerAction('prune-images')" style="padding:6px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--red);cursor:pointer;font-size:12px;">🗑 Prune Unused</button>
+            <div class="card-title" style="margin:0;">💿 镜像</div>
+            <button onclick="dockerAction('prune-images')" style="padding:6px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--red);cursor:pointer;font-size:12px;">🗑 清理未使用</button>
           </div>
-          <div id="dockerImages" style="overflow-x:auto;"><div style="color:var(--text-muted);font-size:13px;">Loading...</div></div>
+          <div id="dockerImages" style="overflow-x:auto;"><div style="color:var(--text-muted);font-size:13px;">加载中...</div></div>
         </div>
         <div class="card">
-          <div class="card-title">📊 System</div>
-          <pre id="dockerSystem" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">Loading...</pre>
+          <div class="card-title">📊 系统</div>
+          <pre id="dockerSystem" style="font-size:12px;max-height:300px;overflow-y:auto;white-space:pre-wrap;">加载中...</pre>
         </div>
       </div>
     </div>
@@ -2220,24 +2219,24 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
 
 <div class="toast-container" id="toastContainer"></div>
 
-<div class="notification-bell" id="notificationBell" onclick="toggleNotifPanel()" title="Notifications">🔔<span class="notification-badge" id="notifBadge">0</span></div>
+<div class="notification-bell" id="notificationBell" onclick="toggleNotifPanel()" title="通知">🔔<span class="notification-badge" id="notifBadge">0</span></div>
 <div class="notif-panel" id="notifPanel">
-  <div class="notif-panel-header"><span>Notifications</span><button onclick="toggleNotifPanel()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;">✕</button></div>
-  <div class="notif-panel-body" id="notifPanelBody"><div style="padding:20px;text-align:center;color:var(--text-muted);">Loading...</div></div>
+  <div class="notif-panel-header"><span>通知</span><button onclick="toggleNotifPanel()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;">✕</button></div>
+  <div class="notif-panel-body" id="notifPanelBody"><div style="padding:20px;text-align:center;color:var(--text-muted);">加载中...</div></div>
 </div>
 
 <div class="shortcuts-overlay" id="shortcutsOverlay" onclick="if(event.target===this)toggleShortcuts()">
   <div class="shortcuts-panel">
-    <h2 style="font-size:24px;font-weight:700;margin-bottom:24px;">Keyboard Shortcuts</h2>
-    <div class="shortcut-item"><span>Switch to Overview</span><span class="shortcut-key">1</span></div>
-    <div class="shortcut-item"><span>Switch to Sessions</span><span class="shortcut-key">2</span></div>
-    <div class="shortcut-item"><span>Switch to Costs</span><span class="shortcut-key">3</span></div>
-    <div class="shortcut-item"><span>Switch to Rate Limits</span><span class="shortcut-key">4</span></div>
-    <div class="shortcut-item"><span>Switch to Live Feed</span><span class="shortcut-key">5</span></div>
-    <div class="shortcut-item"><span>Pause/Resume Feed</span><span class="shortcut-key">Space</span></div>
-    <div class="shortcut-item"><span>Focus Search</span><span class="shortcut-key">/</span></div>
-    <div class="shortcut-item"><span>Close Modals</span><span class="shortcut-key">Esc</span></div>
-    <div class="shortcut-item" style="border:none;"><span>Show This Help</span><span class="shortcut-key">?</span></div>
+    <h2 style="font-size:24px;font-weight:700;margin-bottom:24px;">键盘快捷键</h2>
+    <div class="shortcut-item"><span>切换到概览</span><span class="shortcut-key">1</span></div>
+    <div class="shortcut-item"><span>切换到会话</span><span class="shortcut-key">2</span></div>
+    <div class="shortcut-item"><span>切换到成本</span><span class="shortcut-key">3</span></div>
+    <div class="shortcut-item"><span>切换到用量限制</span><span class="shortcut-key">4</span></div>
+    <div class="shortcut-item"><span>切换到实时动态</span><span class="shortcut-key">5</span></div>
+    <div class="shortcut-item"><span>暂停/恢复动态</span><span class="shortcut-key">Space</span></div>
+    <div class="shortcut-item"><span>聚焦搜索</span><span class="shortcut-key">/</span></div>
+    <div class="shortcut-item"><span>关闭弹窗</span><span class="shortcut-key">Esc</span></div>
+    <div class="shortcut-item" style="border:none;"><span>显示此帮助</span><span class="shortcut-key">?</span></div>
   </div>
 </div>
 
@@ -2245,13 +2244,13 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
   <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;width:90%;max-width:700px;max-height:80vh;overflow:hidden;display:flex;flex-direction:column;">
     <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <h2 style="font-size:18px;font-weight:700;" id="modalTitle">Session</h2>
+        <h2 style="font-size:18px;font-weight:700;" id="modalTitle">会话</h2>
         <div style="font-size:12px;color:var(--text-muted);margin-top:4px;font-family:'JetBrains Mono',monospace;" id="modalKey"></div>
       </div>
       <button onclick="closeSessionModal()" style="background:none;border:none;color:var(--text-secondary);font-size:24px;cursor:pointer;padding:4px 8px;">✕</button>
     </div>
     <div style="padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="modalStats"></div>
-    <div style="padding:0 24px 12px;"><h3 style="font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.1em;">Recent Messages</h3></div>
+    <div style="padding:0 24px 12px;"><h3 style="font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.1em;">最近消息</h3></div>
     <div style="padding:0 24px 20px;overflow-y:auto;flex:1;max-height:400px;" id="modalMessages"></div>
   </div>
 </div>
@@ -2260,18 +2259,18 @@ body.light-theme ::selection { background: rgba(99,102,241,0.2); }
   <div class="status-bar-section">
     <div class="status-bar-item">
       <span class="status-indicator"></span>
-      <span>Connected</span>
+      <span>已连接</span>
     </div>
     <div class="status-bar-item">
-      <span>Uptime: <span id="statusUptime">--</span></span>
+      <span>运行: <span id="statusUptime">--</span></span>
     </div>
     <div class="status-bar-item">
-      <span>Model: <span id="statusModel">--</span></span>
+      <span>模型: <span id="statusModel">--</span></span>
     </div>
   </div>
   <div class="status-bar-section">
     <div class="status-bar-item">
-      <span>Last activity: <span id="statusLastActivity">--</span></span>
+      <span>最近活动: <span id="statusLastActivity">--</span></span>
     </div>
     <div class="status-bar-item">
       <span id="statusVersion">OpenClaw</span>
@@ -2338,8 +2337,8 @@ function clearStoredToken() {
 }
 
 function showRegistrationForm() {
-  document.getElementById('authTitle').textContent = 'Create Account';
-  document.getElementById('authSubtitle').textContent = 'Set up your dashboard credentials';
+  document.getElementById('authTitle').textContent = '创建账号';
+  document.getElementById('authSubtitle').textContent = '设置仪表盘登录凭证';
   document.getElementById('registerForm').style.display = 'block';
   document.getElementById('loginForm').style.display = 'none';
   document.getElementById('recoveryForm').style.display = 'none';
@@ -2350,8 +2349,8 @@ function showRegistrationForm() {
 }
 
 function showLoginForm() {
-  document.getElementById('authTitle').textContent = 'Dashboard Login';
-  document.getElementById('authSubtitle').textContent = 'Enter your credentials';
+  document.getElementById('authTitle').textContent = '仪表盘登录';
+  document.getElementById('authSubtitle').textContent = '请输入用户名和密码';
   document.getElementById('registerForm').style.display = 'none';
   document.getElementById('loginForm').style.display = 'block';
   document.getElementById('recoveryForm').style.display = 'none';
@@ -2365,8 +2364,8 @@ function showLoginForm() {
 }
 
 function showRecoveryForm() {
-  document.getElementById('authTitle').textContent = 'Reset Password';
-  document.getElementById('authSubtitle').textContent = 'Enter recovery token and new password';
+  document.getElementById('authTitle').textContent = '重置密码';
+  document.getElementById('authSubtitle').textContent = '输入恢复令牌与新密码';
   document.getElementById('registerForm').style.display = 'none';
   document.getElementById('loginForm').style.display = 'none';
   document.getElementById('recoveryForm').style.display = 'block';
@@ -2428,25 +2427,25 @@ async function handleRegister(event) {
   registerError.style.display = 'none';
   
   if (password !== confirmPassword) {
-    registerError.textContent = 'Passwords do not match';
+    registerError.textContent = '两次密码不一致';
     registerError.style.display = 'block';
     return false;
   }
   
   if (password.length < 8) {
-    registerError.textContent = 'Password must be at least 8 characters';
+    registerError.textContent = '密码至少 8 位';
     registerError.style.display = 'block';
     return false;
   }
   
   if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) {
-    registerError.textContent = 'Password must contain at least 1 letter and 1 number';
+    registerError.textContent = '密码须包含至少 1 个字母和 1 个数字';
     registerError.style.display = 'block';
     return false;
   }
   
   registerBtn.disabled = true;
-  registerBtn.textContent = 'Creating account...';
+  registerBtn.textContent = '正在创建...';
   
   try {
     const res = await fetch(API_BASE + '/api/auth/register', {
@@ -2462,16 +2461,16 @@ async function handleRegister(event) {
       setStoredToken(data.sessionToken, false);
       showApp();
     } else {
-      registerError.textContent = data.error || ('Registration failed (' + res.status + ')');
+      registerError.textContent = data.error || ('注册失败 (' + res.status + ')');
       registerError.style.display = 'block';
       registerBtn.disabled = false;
-      registerBtn.textContent = 'Create Account';
+      registerBtn.textContent = '创建账号';
     }
   } catch (err) {
-    registerError.textContent = 'Network error. Please try again.';
+    registerError.textContent = '网络错误，请重试。';
     registerError.style.display = 'block';
     registerBtn.disabled = false;
-    registerBtn.textContent = 'Create Account';
+    registerBtn.textContent = '创建账号';
   }
   
   return false;
@@ -2488,7 +2487,7 @@ async function handleLogin(event) {
   const rememberMe = document.getElementById('rememberMeCheckbox').checked;
   
   loginBtn.disabled = true;
-  loginBtn.textContent = 'Logging in...';
+  loginBtn.textContent = '登录中...';
   loginError.style.display = 'none';
   
   try {
@@ -2510,13 +2509,13 @@ async function handleLogin(event) {
     try { data = await res.json(); } catch (e) { data = {}; }
 
     if (data.requiresMfa) {
-      document.getElementById('authSubtitle').textContent = 'Enter your 6-digit TOTP code';
+      document.getElementById('authSubtitle').textContent = '请输入 6 位 TOTP 验证码';
       document.getElementById('usernameInputContainer').style.display = 'none';
       document.getElementById('passwordInputContainer').style.display = 'none';
       document.getElementById('totpInputContainer').style.display = 'block';
       totpInput.focus();
       loginBtn.disabled = false;
-      loginBtn.textContent = 'Verify';
+      loginBtn.textContent = '验证';
       return false;
     }
     
@@ -2525,13 +2524,13 @@ async function handleLogin(event) {
       showApp();
     } else {
       if (data.lockoutRemaining) {
-        loginError.textContent = `Too many failed attempts. Try again in ${data.lockoutRemaining} seconds.`;
+        loginError.textContent = `失败次数过多，请 ${data.lockoutRemaining} 秒后再试。`;
       } else {
-        loginError.textContent = data.error || 'Invalid credentials';
+        loginError.textContent = data.error || '用户名或密码错误';
       }
       loginError.style.display = 'block';
       loginBtn.disabled = false;
-      loginBtn.textContent = totpCode ? 'Verify' : 'Login';
+      loginBtn.textContent = totpCode ? '验证' : '登录';
       
       if (totpCode) {
         totpInput.value = '';
@@ -2539,10 +2538,10 @@ async function handleLogin(event) {
       }
     }
   } catch (err) {
-    loginError.textContent = 'Network error. Please try again.';
+    loginError.textContent = '网络错误，请重试。';
     loginError.style.display = 'block';
     loginBtn.disabled = false;
-    loginBtn.textContent = totpCode ? 'Verify' : 'Login';
+    loginBtn.textContent = totpCode ? '验证' : '登录';
   }
   
   return false;
@@ -2559,13 +2558,13 @@ async function handleRecovery(event) {
   recoveryError.style.display = 'none';
   
   if (newPassword !== confirmPassword) {
-    recoveryError.textContent = 'Passwords do not match';
+    recoveryError.textContent = '两次密码不一致';
     recoveryError.style.display = 'block';
     return false;
   }
   
   if (newPassword.length < 8) {
-    recoveryError.textContent = 'Password must be at least 8 characters';
+    recoveryError.textContent = '密码至少 8 位';
     recoveryError.style.display = 'block';
     return false;
   }
@@ -2584,16 +2583,16 @@ async function handleRecovery(event) {
     try { data = await res.json(); } catch (e) { data = {}; }
 
     if (res.ok && data.success) {
-      showToast('Password reset successfully! Please login.', 'success');
+      showToast('密码已重置，请登录。', 'success');
       showLoginForm();
     } else {
-      recoveryError.textContent = data.error || ('Password reset failed (' + res.status + ')');
+      recoveryError.textContent = data.error || ('重置失败 (' + res.status + ')');
       recoveryError.style.display = 'block';
       recoveryBtn.disabled = false;
       recoveryBtn.textContent = 'Reset Password';
     }
   } catch (err) {
-    recoveryError.textContent = 'Network error. Please try again.';
+    recoveryError.textContent = '网络错误，请重试。';
     recoveryError.style.display = 'block';
     recoveryBtn.disabled = false;
     recoveryBtn.textContent = 'Reset Password';
@@ -2613,13 +2612,13 @@ async function handleChangePassword(event) {
   changePasswordError.style.display = 'none';
   
   if (newPassword !== confirmPassword) {
-    changePasswordError.textContent = 'New passwords do not match';
+    changePasswordError.textContent = '两次新密码不一致';
     changePasswordError.style.display = 'block';
     return false;
   }
   
   if (newPassword.length < 8) {
-    changePasswordError.textContent = 'New password must be at least 8 characters';
+    changePasswordError.textContent = '新密码至少 8 位';
     changePasswordError.style.display = 'block';
     return false;
   }
@@ -2637,7 +2636,7 @@ async function handleChangePassword(event) {
     const data = await res.json();
     
     if (res.ok && data.success) {
-      showToast('Password changed successfully! Other sessions have been invalidated.', 'success');
+      showToast('密码已修改，其他会话已失效。', 'success');
       document.getElementById('currentPassword').value = '';
       document.getElementById('newPassword').value = '';
       document.getElementById('newPasswordConfirm').value = '';
@@ -2657,7 +2656,7 @@ async function handleChangePassword(event) {
 }
 
 async function handleLogout() {
-  if (!confirm('Are you sure you want to logout?')) return;
+  if (!confirm('确定要退出登录吗？')) return;
   
   try {
     await authFetch(API_BASE + '/api/auth/logout', { method: 'POST' });
@@ -3104,12 +3103,12 @@ async function setupMFA() {
       document.getElementById('mfaDisabledView').style.display = 'none';
       document.getElementById('mfaSetupView').style.display = 'block';
     } else {
-      alert('Failed to setup MFA: ' + (data.error || 'Unknown error'));
+      alert('启用 MFA 失败: ' + (data.error || '未知错误'));
       btn.disabled = false;
       btn.textContent = '✅ Enable MFA';
     }
   } catch (err) {
-    alert('Failed to setup MFA: ' + err.message);
+    alert('启用 MFA 失败: ' + err.message);
     btn.disabled = false;
     btn.textContent = '✅ Enable MFA';
   }
@@ -3139,7 +3138,7 @@ async function confirmMFASetup() {
     const data = await res.json();
     
     if (res.ok && data.success) {
-      showToast('MFA enabled successfully!', 'success');
+      showToast('MFA 已启用！', 'success');
       document.getElementById('mfaSetupView').style.display = 'none';
       document.getElementById('mfaVerifyCode').value = '';
       checkMFAStatus();
@@ -3169,7 +3168,7 @@ async function disableMFA() {
   if (!code) return;
   
   if (!/^\d{6}$/.test(code)) {
-    alert('Invalid code format. Must be 6 digits.');
+    alert('验证码格式错误，须为 6 位数字。');
     return;
   }
   
@@ -3187,15 +3186,15 @@ async function disableMFA() {
     const data = await res.json();
     
     if (res.ok && data.success) {
-      alert('MFA has been disabled successfully.');
+      alert('MFA 已成功关闭。');
       checkMFAStatus();
     } else {
-      alert('Failed to disable MFA: ' + (data.error || 'Invalid code'));
+      alert('关闭 MFA 失败: ' + (data.error || '验证码错误'));
       btn.disabled = false;
       btn.textContent = '⚠️ Disable MFA';
     }
   } catch (err) {
-    alert('Failed to disable MFA: ' + err.message);
+    alert('关闭 MFA 失败: ' + err.message);
     btn.disabled = false;
     btn.textContent = '⚠️ Disable MFA';
   }
@@ -3348,7 +3347,7 @@ function updateOverview() {
     const cu = _cachedClaudeUsage;
     const sPct = (cu && cu.session) ? cu.session.percent : 0;
     if (sPct >= 80 && !window._usageNotified) {
-      sendNotification('High Usage Warning', `Claude session usage at ${sPct}%`);
+      sendNotification('用量告警', `Claude 会话用量已达 ${sPct}%`);
       window._usageNotified = true;
     } else if (sPct < 70) {
       window._usageNotified = false;
@@ -3848,7 +3847,7 @@ async function scrapeClaudeUsage() {
       await fetchClaudeUsage();
       if (_cachedClaudeUsage && _cachedClaudeUsage.scraped_at && _cachedClaudeUsage.scraped_at !== oldTs) break;
     }
-    showToast('Usage data refreshed', 'success');
+    showToast('用量已刷新', 'success');
     if (typeof updateDashboard === 'function') updateDashboard();
   } catch {} finally {
     if (btn) { btn.textContent = '⟳ Refresh'; btn.disabled = false; }
@@ -3914,7 +3913,7 @@ async function scrapeGeminiUsage() {
       await fetchGeminiUsage();
       if (_cachedGeminiUsage && _cachedGeminiUsage.scraped_at && _cachedGeminiUsage.scraped_at !== oldTs) break;
     }
-    showToast('Gemini usage refreshed', 'success');
+    showToast('Gemini 用量已刷新', 'success');
   } catch {} finally {
     if (btn) { btn.textContent = '⟳ Refresh'; btn.disabled = false; }
     if (btn2) { btn2.textContent = '⟳'; btn2.disabled = false; }
@@ -4108,7 +4107,7 @@ function updateLimits() {
 
   const resetIn = (usage.fiveHour && usage.fiveHour.windowResetIn) || 0;
   document.getElementById('windowResetValue').textContent = resetIn > 0 ? formatMs(resetIn) : 'No window';
-  document.getElementById('windowResetSub').textContent = (usage.fiveHour && usage.fiveHour.windowStart) ? 'Since ' + new Date(usage.fiveHour.windowStart).toLocaleTimeString('en', {hour:'2-digit',minute:'2-digit'}) : '';
+  document.getElementById('windowResetSub').textContent = (usage.fiveHour && usage.fiveHour.windowStart) ? '自 ' + new Date(usage.fiveHour.windowStart).toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'}) : '';
 
   var windowHtml = Object.entries(models)
     .sort(function(a, b) { return b[1].output - a[1].output; })
@@ -4459,7 +4458,7 @@ function connectLiveFeed() {
       
       // Check for sub-agent completion notification
       if (data.session && data.session.toLowerCase().includes('sub') && data.role === 'assistant' && data.content && data.content.toLowerCase().includes('complet')) {
-        sendNotification('Sub-agent Complete', `${data.session} finished a task`);
+        sendNotification('子任务完成', `${data.session} 已完成任务`);
       }
     } catch (e) {
       console.error('Feed parse error:', e);
@@ -4482,18 +4481,18 @@ document.getElementById('pauseBtn').addEventListener('click', function() {
     feed.innerHTML = '<div data-placeholder style="text-align:center;padding:24px;color:var(--text-muted);">Connecting to live stream...</div>';
     feedPaused = false;
     connectLiveFeed();
-    setTimeout(() => { this.textContent = '⏸ Pause'; this.disabled = false; }, 1500);
+    setTimeout(() => { this.textContent = '⏸ 暂停'; this.disabled = false; }, 1500);
   } else {
     feedPaused = !feedPaused;
     if (feedPaused) {
       liveEventSource.close();
       liveEventSource = null;
-      this.textContent = '▶ Start';
+      this.textContent = '▶ 开始';
     } else {
       this.textContent = '⏳ Loading...';
       this.disabled = true;
       connectLiveFeed();
-      setTimeout(() => { this.textContent = '⏸ Pause'; this.disabled = false; }, 1500);
+      setTimeout(() => { this.textContent = '⏸ 暂停'; this.disabled = false; }, 1500);
     }
   }
 });
@@ -4593,7 +4592,7 @@ window.toggleCronJob = async function(id) {
 window.runCronJob = async function(id) {
   try {
     await authFetch(`/api/cron/${id}/run`, { method: 'POST' });
-    sendNotification('Cron Job Started', `Running cron job ${id.substring(0, 8)}...`);
+    sendNotification('定时任务已启动', `正在运行 ${id.substring(0, 8)}...`);
   } catch {}
 };
 
@@ -4617,7 +4616,7 @@ window.runCronJob = async function(id) {
         <span style="font-size:12px;color:var(--text-muted);">${ago}</span>
       </div>`;
     }).join('') || '<div class="empty-state-text">No files</div>';
-    const showMoreBtn = memFiles.length > memLimit ? `<div id="memShowMore" style="text-align:center;padding:10px 0;cursor:pointer;color:var(--accent);font-size:13px;font-weight:500;" onclick="document.querySelectorAll('.mem-file-item').forEach(e=>e.style.display='flex');this.style.display='none';">Show all (${memFiles.length} files) ↓</div>` : '';
+    const showMoreBtn = memFiles.length > memLimit ? `<div id="memShowMore" style="text-align:center;padding:10px 0;cursor:pointer;color:var(--accent);font-size:13px;font-weight:500;" onclick="document.querySelectorAll('.mem-file-item').forEach(e=>e.style.display='flex');this.style.display='none';">显示全部（${memFiles.length} 个文件）↓</div>` : '';
     document.getElementById('memoryFiles').innerHTML = memHtml + showMoreBtn;
 
     const inK = (tokens.totalInput / 1000).toFixed(0) + 'k';
@@ -5485,7 +5484,7 @@ function showReauthModal(targetPage) {
     overlay.innerHTML = '<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:380px;width:90%;">' +
       '<h3 style="margin-bottom:8px;">🔒 Re-authentication Required</h3>' +
       '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;">Enter your credentials to access System Security.</p>' +
-      '<input type="password" id="reauthPass" placeholder="Password" style="width:100%;padding:12px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;margin-bottom:12px;">' +
+      '<input type="password" id="reauthPass" placeholder="密码" style="width:100%;padding:12px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;margin-bottom:12px;">' +
       '<input type="text" id="reauthTotp" placeholder="Authenticator Code (if enabled)" style="width:100%;padding:12px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:14px;margin-bottom:12px;font-family:JetBrains Mono,monospace;" maxlength="6" autocomplete="one-time-code">' +
       '<div id="reauthError" style="display:none;color:var(--red);font-size:12px;margin-bottom:12px;padding:8px;background:rgba(239,68,68,0.1);border-radius:6px;"></div>' +
       '<div style="display:flex;gap:8px;">' +

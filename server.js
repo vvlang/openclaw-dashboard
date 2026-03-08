@@ -202,9 +202,9 @@ function createSession(username, ip, rememberMe = false) {
 }
 
 function validatePassword(password) {
-  if (password.length < 8) return 'Password must be at least 8 characters';
-  if (!/[a-zA-Z]/.test(password)) return 'Password must contain at least 1 letter';
-  if (!/\d/.test(password)) return 'Password must contain at least 1 number';
+  if (password.length < 8) return '密码至少 8 位';
+  if (!/[a-zA-Z]/.test(password)) return '密码须包含至少 1 个字母';
+  if (!/\d/.test(password)) return '密码须包含至少 1 个数字';
   return null;
 }
 
@@ -360,7 +360,7 @@ function httpsEnforcement(req, res) {
   if (req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https') return true;
   setSecurityHeaders(res);
   res.writeHead(403, { 'Content-Type': 'text/plain' });
-  res.end('HTTPS required. Access via localhost, Tailscale, or enable HTTPS.');
+  res.end('需要 HTTPS。请通过 localhost、Tailscale 访问，或启用 HTTPS。');
   return false;
 }
 
@@ -401,7 +401,7 @@ function requireAuth(req, res) {
   if (limitCheck.blocked) {
     setSecurityHeaders(res);
     res.writeHead(429, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: 'Too many failed attempts', retryAfter: limitCheck.remainingSeconds }));
+    res.end(JSON.stringify({ error: '失败次数过多，请稍后再试', retryAfter: limitCheck.remainingSeconds }));
     return false;
   }
   
@@ -409,7 +409,7 @@ function requireAuth(req, res) {
     const sanitizedUrl = req.url.replace(/token=[^&]+/g, 'token=REDACTED');
     setSecurityHeaders(res);
     res.writeHead(401, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: 'Unauthorized' }));
+    res.end(JSON.stringify({ error: '未授权，请重新登录' }));
     return false;
   }
   return true;
@@ -1509,7 +1509,7 @@ const server = http.createServer((req, res) => {
     const creds = getCredentials();
     if (creds) {
       res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Already registered' }));
+      res.end(JSON.stringify({ error: '已有账号，请直接登录' }));
       return;
     }
 
@@ -1521,7 +1521,7 @@ const server = http.createServer((req, res) => {
         const { username, password } = JSON.parse(body);
         if (!username || !password) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Username and password required' }));
+          res.end(JSON.stringify({ error: '请填写用户名和密码' }));
           return;
         }
 
@@ -1545,7 +1545,7 @@ const server = http.createServer((req, res) => {
       } catch (e) {
         console.error('Registration error:', e);
         res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Bad request' }));
+        res.end(JSON.stringify({ error: '请求无效' }));
       }
     });
     return;
@@ -1556,7 +1556,7 @@ const server = http.createServer((req, res) => {
     if (limitCheck.softLocked) {
       auditLog('login_locked', ip, { remainingSeconds: limitCheck.remainingSeconds, hardLocked: limitCheck.blocked });
       res.writeHead(429, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Too many failed login attempts', lockoutRemaining: limitCheck.remainingSeconds }));
+      res.end(JSON.stringify({ error: '登录失败次数过多', lockoutRemaining: limitCheck.remainingSeconds }));
       return;
     }
 
@@ -1569,7 +1569,7 @@ const server = http.createServer((req, res) => {
         if (!creds) {
           recordFailedAuth(ip);
           res.writeHead(401, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'No account registered' }));
+          res.end(JSON.stringify({ error: '尚未注册账号' }));
           return;
         }
 
@@ -1577,7 +1577,7 @@ const server = http.createServer((req, res) => {
           recordFailedAuth(ip);
           auditLog('login_failed', ip, { username });
           res.writeHead(401, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Invalid username or password' }));
+          res.end(JSON.stringify({ error: '用户名或密码错误' }));
           return;
         }
 
@@ -1585,7 +1585,7 @@ const server = http.createServer((req, res) => {
           recordFailedAuth(ip);
           auditLog('login_failed', ip, { username });
           res.writeHead(401, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Invalid username or password' }));
+          res.end(JSON.stringify({ error: '用户名或密码错误' }));
           return;
         }
 
@@ -1602,7 +1602,7 @@ const server = http.createServer((req, res) => {
             recordFailedAuth(ip);
             auditLog('login_mfa_failed', ip, { username });
             res.writeHead(401, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Invalid TOTP code' }));
+            res.end(JSON.stringify({ error: 'TOTP 验证码错误' }));
             return;
           }
         }
@@ -1615,7 +1615,7 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ success: true, sessionToken }));
       } catch (e) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Bad request' }));
+        res.end(JSON.stringify({ error: '请求无效' }));
       }
     });
     return;
@@ -1644,7 +1644,7 @@ const server = http.createServer((req, res) => {
           recordFailedAuth(ip);
           auditLog('password_reset_failed', ip);
           res.writeHead(401, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Invalid recovery token' }));
+          res.end(JSON.stringify({ error: '恢复令牌无效' }));
           return;
         }
 
@@ -1658,7 +1658,7 @@ const server = http.createServer((req, res) => {
         const creds = getCredentials();
         if (!creds) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'No account registered' }));
+          res.end(JSON.stringify({ error: '尚未注册账号' }));
           return;
         }
 
@@ -1676,7 +1676,7 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ success: true }));
       } catch (e) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Bad request' }));
+        res.end(JSON.stringify({ error: '请求无效' }));
       }
     });
     return;
@@ -1694,7 +1694,7 @@ const server = http.createServer((req, res) => {
         const creds = getCredentials();
         if (!creds) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'No account registered' }));
+          res.end(JSON.stringify({ error: '尚未注册账号' }));
           return;
         }
 
@@ -1702,7 +1702,7 @@ const server = http.createServer((req, res) => {
           recordFailedAuth(ip);
           auditLog('password_change_failed', ip);
           res.writeHead(401, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Current password is incorrect' }));
+          res.end(JSON.stringify({ error: '当前密码错误' }));
           return;
         }
 
@@ -1730,7 +1730,7 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ success: true }));
       } catch (e) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Bad request' }));
+        res.end(JSON.stringify({ error: '请求无效' }));
       }
     });
     return;
@@ -1778,13 +1778,13 @@ const server = http.createServer((req, res) => {
         if (!pending || Date.now() - pending.createdAt > 10 * 60 * 1000) {
           pendingMfaSecrets.delete(ip);
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'MFA setup expired. Please try again.' }));
+          res.end(JSON.stringify({ error: 'MFA 设置已过期，请重试。' }));
           return;
         }
         
         if (!totpCode || !verifyTOTP(pending.secret, totpCode)) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Invalid TOTP code. Please try again.' }));
+          res.end(JSON.stringify({ error: 'TOTP 验证码错误，请重试。' }));
           return;
         }
         
@@ -1820,14 +1820,14 @@ const server = http.createServer((req, res) => {
         
         if (!mfaSecret) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'MFA is not enabled' }));
+          res.end(JSON.stringify({ error: '未启用 MFA' }));
           return;
         }
         
         if (!totpCode || !verifyTOTP(mfaSecret, totpCode)) {
           auditLog('mfa_disable_failed', getClientIP(req));
           res.writeHead(401, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Invalid TOTP code' }));
+          res.end(JSON.stringify({ error: 'TOTP 验证码错误' }));
           return;
         }
         
@@ -1841,7 +1841,7 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ success: true }));
       } catch (e) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Bad request' }));
+        res.end(JSON.stringify({ error: '请求无效' }));
       }
     });
     return;
@@ -1982,18 +1982,18 @@ const server = http.createServer((req, res) => {
         try {
           const { password, totp } = JSON.parse(body);
           const creds = getCredentials();
-          if (!creds) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'No credentials configured' })); return; }
+          if (!creds) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: '未配置凭证' })); return; }
           if (!verifyPassword(password, creds.passwordHash, creds.salt)) {
             recordFailedAuth(ip);
             auditLog('reauth_failed', ip, {});
             res.writeHead(401, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Invalid password' }));
+            res.end(JSON.stringify({ error: '密码错误' }));
             return;
           }
           const mfaSecret = creds.mfaSecret || MFA_SECRET;
           if (mfaSecret) {
-            if (!totp) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'TOTP required', needsTotp: true })); return; }
-            if (!verifyTOTP(mfaSecret, totp)) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'Invalid TOTP code' })); return; }
+            if (!totp) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: '需要 TOTP 验证码', needsTotp: true })); return; }
+            if (!verifyTOTP(mfaSecret, totp)) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'TOTP 验证码错误' })); return; }
           }
           auditLog('reauth_success', ip, {});
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -2033,7 +2033,7 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ ok: true, backup: backupPath }));
         } catch(e) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Invalid JSON: ' + e.message }));
+          res.end(JSON.stringify({ error: 'JSON 无效: ' + e.message }));
         }
       });
       return;
@@ -2076,12 +2076,12 @@ const server = http.createServer((req, res) => {
           const { action, id } = JSON.parse(body);
           const { execSync } = require('child_process');
           const allowed = { 'start': 1, 'stop': 1, 'restart': 1, 'prune-containers': 1, 'prune-images': 1 };
-          if (!allowed[action]) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'Invalid action' })); return; }
+          if (!allowed[action]) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: '无效操作' })); return; }
           let result;
           if (action === 'prune-containers') { result = execSync('docker container prune -f', { timeout: 30000 }).toString(); }
           else if (action === 'prune-images') { result = execSync('docker image prune -f', { timeout: 30000 }).toString(); }
           else {
-            if (!id || !/^[a-zA-Z0-9_.-]+$/.test(id)) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'Invalid container ID' })); return; }
+            if (!id || !/^[a-zA-Z0-9_.-]+$/.test(id)) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: '容器 ID 无效' })); return; }
             result = execSync('docker ' + action + ' ' + id, { timeout: 15000 }).toString();
           }
           auditLog('docker_action', ip, { action, id });
@@ -2122,7 +2122,7 @@ const server = http.createServer((req, res) => {
         const data = JSON.parse(fs.readFileSync(claudeUsageFile, 'utf8'));
         res.end(JSON.stringify(data));
       } catch {
-        res.end(JSON.stringify({ error: 'No usage data. Run scrape-claude-usage.sh first.' }));
+        res.end(JSON.stringify({ error: '无用量数据，请先运行 scrape-claude-usage.sh' }));
       }
       return;
     }
@@ -2142,7 +2142,7 @@ const server = http.createServer((req, res) => {
         const data = JSON.parse(fs.readFileSync(geminiUsageFile, 'utf8'));
         res.end(JSON.stringify(data));
       } catch {
-        res.end(JSON.stringify({ error: 'No usage data. Run scrape-gemini-usage.sh first.' }));
+        res.end(JSON.stringify({ error: '无用量数据，请先运行 scrape-gemini-usage.sh' }));
       }
       return;
     }
@@ -2363,7 +2363,7 @@ const server = http.createServer((req, res) => {
           routes
         }));
       } catch (e) {
-        res.end(JSON.stringify({ error: 'Tailscale not available', hostname: '--', ip: '--', online: false, peers: 0, routes: [] }));
+        res.end(JSON.stringify({ error: 'Tailscale 不可用', hostname: '--', ip: '--', online: false, peers: 0, routes: [] }));
       }
       return;
     }
@@ -2495,25 +2495,25 @@ const server = http.createServer((req, res) => {
       req.on('end', () => {
         if (overflow) {
           res.writeHead(413, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Payload too large (max 1MB)' }));
+          res.end(JSON.stringify({ error: '请求体过大（最大 1MB）' }));
           return;
         }
         try {
           const { path: name, content } = JSON.parse(body);
           if (typeof name !== 'string' || typeof content !== 'string') {
             res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Invalid request body' }));
+            res.end(JSON.stringify({ error: '请求体无效' }));
             return;
           }
           if (READ_ONLY_FILES.has(name)) {
             res.writeHead(403, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'File is read-only' }));
+            res.end(JSON.stringify({ error: '文件为只读' }));
             return;
           }
           const allowed = buildKeyFilesAllowed();
           if (!allowed[name]) {
             res.writeHead(403, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Forbidden' }));
+            res.end(JSON.stringify({ error: '禁止访问' }));
             return;
           }
           const fpath = allowed[name];
